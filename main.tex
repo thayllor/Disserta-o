@@ -2,7 +2,6 @@
 \input{config}
 \usepackage[backend=biber, style=abnt]{biblatex}
 \usepackage{pdflscape}
-% \usepackage[webp]{graphicx}
 \usepackage{rotating}
 \usepackage{tabularx}
 \usepackage{ragged2e}
@@ -15,8 +14,8 @@
 \usepackage{pgfgantt}
 \usepackage{booktabs}
 \usepackage{graphicx}
-
-
+\usepackage{ltablex}
+\keepXColumns
 \renewcommand*{\raggedleftmarginnote}{}
 
 \usepackage{float} % se quiser usar [H] para fixar posição
@@ -75,41 +74,41 @@
 }
 
 % Inclui IHS (instrumento/arquivo adicional)
-\IfFileExists{apendices/IHS.pdf}{%
-  \includepdf[pages=-,addtotoc={1,chapter,2,{Inventário de Habilidades Sociais},ihs}]{./apendices/IHS.pdf}%
-}{%
-  	ypeout{Warning: apendices/IHS.pdf not found; skipping IHS.pdf inclusion.}%
-}
+% \IfFileExists{apendices/IHS.pdf}{%
+%   \includepdf[pages=-,addtotoc={1,chapter,2,{Inventário de Habilidades Sociais},ihs}]{./apendices/IHS.pdf}%
+% }{%
+%   	ypeout{Warning: apendices/IHS.pdf not found; skipping IHS.pdf inclusion.}%
+% }
 
 % Anexa os scripts de análise R
-\chapter{Scripts de Análise}
-\IfFileExists{\detokenize{apendices/scripts/Analize qualitativa/Analise_qualitativa.R}}{%
-	\noindent\textattachfile[description={Script de análise qualitativa}]{\detokenize{apendices/scripts/Analize qualitativa/Analise_qualitativa.R}}{\textcolor{appendixblue}{Baixar Analise\_qualitativa.R}}\par
-}{%
-	\typeout{Warning: script Analise_qualitativa.R not found; skipping attachment.}%
-}
-\IfFileExists{\detokenize{apendices/scripts/Analise estatistica/Analise_estatistica.R}}{%
-	\noindent\textattachfile[description={Script de análise estatística}]{\detokenize{apendices/scripts/Analise estatistica/Analise_estatistica.R}}{\textcolor{appendixblue}{Baixar Analise\_estatistica.R}}\par
-}{%
-	\typeout{Warning: script Analise_estatistica.R not found; skipping attachment.}%
-}
+%\chapter{Scripts de Análise}
+%\IfFileExists{\detokenize{apendices/scripts/Analize qualitativa/Analise_qualitativa.R}}{%
+%	\noindent\textattachfile[description={Script de análise qualitativa}]{\detokenize{apendices/scripts/Analize qualitativa/Analise_qualitativa.R}}{\textcolor{appendixblue}{Baixar Analise\_qualitativa.R}}\par
+%}{%
+%	\typeout{Warning: script Analise_qualitativa.R not found; skipping attachment.}%
+%}
+%\IfFileExists{\detokenize{apendices/scripts/Analise estatistica/Analise_estatistica.R}}{%
+%	\noindent\textattachfile[description={Script de análise estatística}]{\detokenize{apendices/scripts/Analise estatistica/Analise_estatistica.R}}{\textcolor{appendixblue}{Baixar Analise\_estatistica.R}}\par
+%}{%
+%	\typeout{Warning: script Analise_estatistica.R not found; skipping attachment.}%
+%}
 
 % Anexa as planilhas atuais
-\chapter{Questionários Aplicados dos Grupos Controle e Experimento}
-\IfFileExists{\detokenize{apendices/tabelas/Questionario pre experimento.xlsx}}{%
-	\noindent\textattachfile[description={Questionário pré-experimento}]{\detokenize{apendices/tabelas/Questionario pre experimento.xlsx}}{\textcolor{appendixblue}{Baixar Questionario pre experimento.xlsx}}\par
-}{%
-	\typeout{Warning: Questionario pre experimento.xlsx not found; skipping attachment.}%
-}
-\IfFileExists{\detokenize{apendices/tabelas/Questionário pos experimento versão controle.xlsx}}{%
-	\noindent\textattachfile[description={Questionário pós-experimento do grupo controle}]{\detokenize{apendices/tabelas/Questionário pos experimento versão controle.xlsx}}{\textcolor{appendixblue}{Baixar Questionário pos experimento versão controle.xlsx}}\par
-}{%
-	\typeout{Warning: Questionário pos experimento versão controle.xlsx not found; skipping attachment.}%
-}
-\IfFileExists{\detokenize{apendices/tabelas/Questionário pos experimento versão experimental.xlsx}}{%
-	\noindent\textattachfile[description={Questionário pós-experimento do grupo experimental}]{\detokenize{apendices/tabelas/Questionário pos experimento versão experimental.xlsx}}{\textcolor{appendixblue}{Baixar Questionário pos experimento versão experimental.xlsx}}\par
-}{%
-	\typeout{Warning: Questionário pos experimento versão experimental.xlsx not found; skipping attachment.}%
-}
+%\chapter{Questionários Aplicados dos Grupos Controle e Experimento}
+%\IfFileExists{\detokenize{apendices/tabelas/Questionario pre experimento.xlsx}}{%
+%	\noindent\textattachfile[description={Questionário pré-experimento}]{\detokenize{apendices/tabelas/Questionario pre experimento.xlsx}}{\textcolor{appendixblue}{Baixar Questionario pre experimento.xlsx}}\par
+%}{%
+%	\typeout{Warning: Questionario pre experimento.xlsx not found; skipping attachment.}%
+%}
+%\IfFileExists{\detokenize{apendices/tabelas/Questionário pos experimento versão controle.xlsx}}{%
+%	\noindent\textattachfile[description={Questionário pós-experimento do grupo controle}]{\detokenize{apendices/tabelas/Questionário pos experimento versão controle.xlsx}}{\textcolor{appendixblue}{Baixar Questionário pos experimento versão controle.xlsx}}\par
+%}{%
+%	\typeout{Warning: Questionário pos experimento versão controle.xlsx not found; skipping attachment.}%
+%}
+%\IfFileExists{\detokenize{apendices/tabelas/Questionário pos experimento versão experimental.xlsx}}{%
+%	\noindent\textattachfile[description={Questionário pós-experimento do grupo experimental}]{\detokenize{apendices/tabelas/Questionário pos experimento versão experimental.xlsx}}{\textcolor{appendixblue}{Baixar Questionário pos experimento versão experimental.xlsx}}\par
+%}{%
+%	\typeout{Warning: Questionário pos experimento versão experimental.xlsx not found; skipping attachment.}%
+%}
 \printbibliography
 \end{document}

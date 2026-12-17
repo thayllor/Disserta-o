@@ -11,8 +11,23 @@
 \usepackage{times}    % Times New Roman
 \usepackage{tocloft}  % Para formatar sumário, lista de figuras/tabelas
 \usepackage{hyperref}
+\hypersetup{hidelinks}
 \usepackage{xcolor}
+\usepackage{fancyhdr}
 
+\fancypagestyle{meupagestyle}{
+    \fancyhf{}
+    \fancyfoot[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[R]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{meupagestyle}
 % Comando personalizado para citação no formato "Autor (ano)".
 % Usa \textcite quando disponível (biblatex); caso contrário, usa \citeauthor (ano).
 % Evita produzir parênteses duplicados porque \textcite já formata corretamente
@@ -28,11 +43,20 @@
 
 % ===== Formatação dos Capítulos =====
 \titleformat{\chapter}[hang]
-  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\normalfont\bfseries\fontsize{16}{18}\selectfont}
   {\thechapter.}{1em}{}
 
 \titlespacing*{\chapter}{0pt}{-10pt}{20pt}
 
+% ===== Formatação das Seções =====
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14}{16}\selectfont}
+  {\thesection}{1em}{}
+
+% ===== Formatação das Subseções =====
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsection}{1em}{}
 % ===== Formatação dos títulos das listas (Sumário, Figuras, Tabelas) =====
 \renewcommand{\cfttoctitlefont}{\fontfamily{phv}\selectfont\fontsize{16}{18}\bfseries} % Sumário
 \renewcommand{\cftloftitlefont}{\fontfamily{phv}\selectfont\fontsize{16}{18}\bfseries} % Lista de figuras
